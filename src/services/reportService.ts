@@ -3,6 +3,7 @@ import PDFDocument from 'pdfkit';
 import { EquipamentoLogService } from './equipamentoLogService';
 import { prisma } from '../database';
 import { logError } from '../utils/logger';
+import { formatBrazilianDateTime } from '../utils/dateUtils';
 import type { EquipamentoMetrica } from '../types/EquipamentoMetrica';
 
 export const PDF_MAX_METRIC_COLUMNS = 8;
@@ -101,7 +102,7 @@ export class ReportService {
       // Adicionar informações do equipamento
       worksheet.insertRow(1, ['Equipamento:', equipamento.nome]);
       worksheet.insertRow(2, ['Cliente:', equipamento.cliente?.nome || 'N/A']);
-      worksheet.insertRow(3, ['Período:', `${startDate.toLocaleDateString('pt-BR')} até ${endDate.toLocaleDateString('pt-BR')}`]);
+      worksheet.insertRow(3, ['Período:', `${formatBrazilianDateTime(startDate)} até ${formatBrazilianDateTime(endDate)}`]);
       worksheet.insertRow(4, ['Total de registros:', tableData.rows.length]);
       worksheet.insertRow(5, []); // Linha em branco
 
@@ -241,7 +242,7 @@ export class ReportService {
         doc.fontSize(12).font('Helvetica');
         doc.text(`Equipamento: ${equipamento.nome}`);
         doc.text(`Cliente: ${equipamento.cliente?.nome || 'N/A'}`);
-        doc.text(`Período: ${startDate.toLocaleDateString('pt-BR')} até ${endDate.toLocaleDateString('pt-BR')}`);
+        doc.text(`Período: ${formatBrazilianDateTime(startDate)} até ${formatBrazilianDateTime(endDate)}`);
         doc.text(`Total de registros: ${rows.length}`);
         doc.text(`Colunas: Timestamp + ${metrics.length} métrica(s)`);
         doc.moveDown();

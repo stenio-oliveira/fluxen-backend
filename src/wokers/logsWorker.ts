@@ -4,6 +4,7 @@ import { EquipamentoLogService } from '../services/equipamentoLogService';
 import { ReportService } from '../services/reportService';
 import { emailService } from '../services/emailService';
 import { logError, logInfo } from '../utils/logger';
+import { toBrazilianTimezone } from '../utils/dateUtils';
 import { prisma } from '../database';
 
 const equipamentoLogService = new EquipamentoLogService();
@@ -73,9 +74,9 @@ async function processReportRequest(data: any): Promise<void> {
             throw new Error(`Equipamento ${id_equipamento} not found`);
         }
 
-        // Converter datas
-        const start = new Date(startDate);
-        const end = new Date(endDate);
+        // Converter datas para o mesmo referencial UTC-3 usado na gravação dos logs
+        const start = toBrazilianTimezone(new Date(startDate));
+        const end = toBrazilianTimezone(new Date(endDate));
 
         // Gerar relatório
         let fileBuffer: Buffer;

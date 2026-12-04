@@ -70,6 +70,12 @@ export function formatTimestamp(value: any): string {
   return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
 }
 
+/** Formata uma data já deslocada via toBrazilianTimezone em DD/MM/YYYY HH:mm (independente do fuso do servidor). */
+export function formatBrazilianDateTime(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${pad(date.getUTCDate())}/${pad(date.getUTCMonth() + 1)}/${date.getUTCFullYear()} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}`;
+}
+
 /** "Agora" no mesmo referencial usado ao gravar timestamps de log de equipamento. */
 export function getLogReferenceNow(): Date {
   return toBrazilianTimezone(new Date());

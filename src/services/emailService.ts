@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import { logError } from '../utils/logger';
+import { formatBrazilianDateTime } from '../utils/dateUtils';
 
 interface EmailConfig {
   host: string;
@@ -120,7 +121,7 @@ class EmailService {
             <p>Seu relatório de logs foi gerado com sucesso.</p>
             <div style="background-color: #f4f4f4; padding: 15px; border-radius: 5px; margin: 20px 0;">
               <p><strong>Equipamento:</strong> ${equipamentoNome}</p>
-              <p><strong>Período:</strong> ${startDate.toLocaleDateString('pt-BR')} até ${endDate.toLocaleDateString('pt-BR')}</p>
+              <p><strong>Período:</strong> ${formatBrazilianDateTime(startDate)} até ${formatBrazilianDateTime(endDate)}</p>
               <p><strong>Formato:</strong> ${formatName}</p>
             </div>
             <p>O arquivo está anexado a este email.</p>
@@ -136,7 +137,7 @@ class EmailService {
 Relatório de Logs de Equipamento
 
 Equipamento: ${equipamentoNome}
-Período: ${startDate.toLocaleDateString('pt-BR')} até ${endDate.toLocaleDateString('pt-BR')}
+Período: ${formatBrazilianDateTime(startDate)} até ${formatBrazilianDateTime(endDate)}
 Formato: ${formatName}
 
 O arquivo está anexado a este email.
